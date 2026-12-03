@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude курсы қазақша · Jako</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Claude курсы қазақша">
+<meta property="og:description" content="Программист болмасаң да Claude арқылы сайт, дизайн, анимация, видео жасауды үйрен.">
+<link rel="icon" href="../favicon.png">
+<style>
+  :root { --tg: #2AABEE; --tg-dark: #1E96D6; --bg: #0E0F12; --card: #17191F; --text: #F4F5F7; --muted: #9BA1AD; --accent: #FF5A3C; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 80% at 50% 0%, #1B2230 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .badge {
+    display: inline-block; background: var(--accent); color: #fff; font-weight: 700;
+    font-size: 14px; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 12px 0 22px; }
+  .price { margin-bottom: 26px; font-size: 18px; }
+  .price s { color: var(--muted); margin-right: 8px; }
+  .price b { font-size: 26px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 18px 20px; border-radius: 16px;
+    background: var(--tg); color: #fff; text-decoration: none;
+    font-size: 19px; font-weight: 700;
+    box-shadow: 0 10px 30px rgba(42, 171, 238, .35);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  .btn:active { background: var(--tg-dark); transform: scale(.98); }
+  .btn svg { width: 24px; height: 24px; flex: none; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .btn { animation: none; } }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .alt { display: inline-block; margin-top: 18px; color: var(--tg); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="badge" id="badge">🔥 −60% · тек 6 желтоқсанға дейін</div>
+  <h1>Claude курсы қазақша</h1>
+  <p class="sub">Программист болмасаң да Claude арқылы сайт, дизайн, анимация, видео жасауды үйренесің.</p>
+  <p class="price" id="price"><s>24 990 ₸</s><b>9 990 ₸</b></p>
+
+  <a class="btn" id="open" href="#">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3Z"/></svg>
+    Telegram-да ашу
+  </a>
+  <p class="hint">Бот бағдарламаны, бағаны және төлемді көрсетеді.</p>
+  <a class="alt" id="web" href="#">Telegram ашылмаса, осы жерді бас</a>
+</main>
+<script>
+  (function () {
+    var BOT = 'jako_claude_kurs_bot';
+    // ?s=contracts → бот source ретінде "ig_contracts" деп жазады (тек әріп, сан, _ және -).
+    var s = (new URLSearchParams(location.search).get('s') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+    var start = s ? 'ig_' + s : 'ig';
+    var web = 'https://t.me/' + BOT + '?start=' + start;
+    var tg = 'tg://resolve?domain=' + BOT + '&start=' + start;
+    var ua = navigator.userAgent;
+    var android = /Android/i.test(ua);
+    var app = android
+      ? 'intent://resolve?domain=' + BOT + '&start=' + start +
+        '#Intent;scheme=tg;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+      : tg;
+
+    document.getElementById('open').href = app;
+    document.getElementById('web').href = web;
+
+    // Жеңілдік біткен соң (6 желтоқсан 23:59, Алматы) бағаны көрсетпейміз — бот нақты бағаны айтады.
+    if (Date.now() > Date.UTC(2026, 11, 6, 18, 59)) {
+      document.getElementById('badge').remove();
+      document.getElementById('price').remove();
+    }
+
+    // Бет ашылған бойда Telegram-ды өзі ашуға тырысады; болмаса батырма тұрады.
+    setTimeout(function () { location.href = app; }, 250);
+  })();
+</script>
+</body>
+</html>
