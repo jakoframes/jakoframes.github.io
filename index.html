@@ -3,289 +3,356 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5E6D3">
 <title>Jako Frames — Claude AI × motion design</title>
-<meta name="description" content="Reels, 3D characters and animations built with code and Claude AI. By @jako.frames, Astana.">
+<meta name="description" content="Reels, 3D commercials, cartoon shorts and map explainers built with code and Claude AI. By @jako.frames, Astana.">
 <meta property="og:title" content="Jako Frames — Claude AI × motion design">
 <meta property="og:description" content="Reels, 3D characters and animations built with code and Claude AI.">
-<meta property="og:image" content="https://jakoframes.github.io/media/jako.jpg">
+<meta property="og:image" content="https://jakoframes.github.io/media/nature/door.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0f0d0b; --bg2:#181512; --card:#1f1b17; --line:#2e2822;
-  --ink:#f4ede4; --mute:#a89c8f; --accent:#e07a4f; --accent2:#f2b38f;
-  --r:20px;
+  --green:#6BAF5D; --green-d:#4E8A41; --brown:#B57A4E; --cream:#F5E6D3; --sky:#A7D8FF; --paper:#F9FAFB;
+  --ink:#2C2A24; --mute:#6E685D; --line:#E6DCCD;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:#cfe6f5 url(media/nature/valley.jpg) center top/cover fixed;padding:40px 20px 0}
+body::before{content:"";position:fixed;inset:0;backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);background:rgba(240,248,255,.25);z-index:-1}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.02;letter-spacing:-.02em}
+img{display:block;max-width:100%}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.28em;font-size:11px;font-weight:700}
+
+/* main card */
+.sheet{max-width:1180px;margin:0 auto;background:var(--paper);border-radius:34px;overflow:hidden;box-shadow:0 40px 120px rgba(40,70,90,.28);position:relative}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(15,13,11,.72);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600}
-.brand img{width:32px;height:32px;border-radius:50%}
-nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mute)}
-nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:24px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Pixelify Sans";font-weight:700;font-size:21px}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 2px 0 var(--green-d)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:500;background:rgba(249,250,251,.7);padding:8px 18px;border-radius:999px;backdrop-filter:blur(8px)}
+nav ul a{opacity:.8}
+nav ul a:hover{opacity:1;color:var(--green-d)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
-.btn-main{background:var(--accent);color:#1a0f08}
-.btn-main:hover{background:var(--accent2)}
-.btn-ghost{border:1px solid var(--line)}
-.btn-ghost:hover{background:var(--bg2)}
-nav .btn{padding:8px 16px;font-size:14px}
+.btn-green{background:var(--green-d);color:#fff;box-shadow:0 4px 0 #3B6B31}
+.btn-green:hover{background:#5A9A4C}
+.btn-line{border:1.5px solid var(--green-d);color:var(--green-d);background:transparent}
+.btn-play{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;background:none;border:0;cursor:pointer;color:var(--ink);font-family:inherit}
+.btn-play i{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.btn-play svg{width:12px;fill:var(--ink);margin-left:2px}
+nav .btn{padding:9px 18px;border-radius:999px;font-size:14px;box-shadow:none}
 
 /* hero */
-.hero{padding:96px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-200px -20% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(224,122,79,.22),transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
-.tag{display:inline-block;font-size:13px;color:var(--accent2);border:1px solid rgba(224,122,79,.4);padding:6px 12px;border-radius:999px;margin-bottom:24px}
-.hero h1{font-size:clamp(44px,7vw,88px);font-weight:800}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{font-size:19px;color:var(--mute);max-width:520px;margin:24px 0 32px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.avatar{position:relative;justify-self:center}
-.avatar img{width:min(340px,70vw);aspect-ratio:1;border-radius:32px;display:block;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.avatar span{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.hero{position:relative;min-height:600px;display:flex;align-items:center;padding:120px 40px 120px}
+.hero-img{position:absolute;inset:0 0 0 34%;background:url(media/nature/door.jpg) 58% center/cover;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 30%);mask:linear-gradient(90deg,transparent 0,#000 30%)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,250,251,.55),transparent 22%)}
+.hero-text{position:relative;max-width:470px}
+.hero .mono{color:var(--ink);margin-bottom:18px}
+.hero h1{font-family:"Pixelify Sans";font-weight:700;font-size:clamp(52px,7.2vw,86px);line-height:.98;color:var(--ink)}
+.hero h1 span{color:var(--green-d)}
+.hero h1 svg{width:28px;vertical-align:top;margin-left:4px}
+.hero p{margin:22px 0 30px;color:#4a463e;max-width:400px}
+.cta{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:80px;width:100%;z-index:2}
 
-.stats{display:flex;gap:40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
-.stats b{display:block;font-family:"Bricolage Grotesque";font-size:34px;font-weight:800}
-.stats small{color:var(--mute);font-size:14px}
+/* about */
+.about{display:grid;grid-template-columns:1.05fr auto .95fr;gap:48px;align-items:center;padding:30px 70px 70px;background:var(--paper);position:relative}
+.photos{position:relative;height:300px}
+.photos .a{position:absolute;left:0;top:0;width:78%;height:240px;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 18px 40px rgba(60,50,30,.18)}
+.photos .b{position:absolute;right:0;bottom:0;width:42%;height:170px;object-fit:cover;border-radius:20px;border:6px solid #fff;box-shadow:0 18px 40px rgba(60,50,30,.22)}
+.vline{width:1px;height:200px;background:var(--line)}
+.about .mono{margin-bottom:14px}
+.about h2{font-family:"Pixelify Sans";font-size:44px;line-height:1.05;font-weight:700}
+.about p{color:var(--mute);margin:16px 0 22px;max-width:360px}
+.stats{display:flex;gap:26px;margin:0 0 24px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Pixelify Sans";font-size:28px;color:var(--green-d);line-height:1}
+.stats small{font-size:12px;color:var(--mute)}
+.more{display:inline-flex;gap:10px;font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.leaf{position:absolute;right:46px;top:40px;width:70px;opacity:.5}
 
-/* skill promo */
-.promo{padding:24px 0 0}
-.promo-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;background:var(--card);border:1px solid var(--accent);border-radius:var(--r);color:var(--mute)}
-.promo-card b{display:block;font-family:"Bricolage Grotesque";font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;margin-bottom:4px}
+/* section heading */
+.heading{display:flex;align-items:center;gap:24px;justify-content:center;margin:0 0 30px;font-family:"Space Mono";font-weight:700;letter-spacing:.35em;font-size:13px;text-transform:uppercase;text-align:center}
+.heading::before,.heading::after{content:"";height:1px;width:min(260px,14vw);background:var(--line);flex:none}
+section{padding:46px 40px}
+.sub{font-family:"Pixelify Sans";font-size:26px;margin:44px 0 16px}
 
-/* sections */
-section{padding:88px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.head h2{font-size:clamp(34px,5vw,56px);font-weight:800}
-.head p{color:var(--mute);max-width:380px}
-
-/* work grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.reel{cursor:pointer;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
-.reel:hover{transform:translateY(-6px);border-color:rgba(224,122,79,.5)}
-.reel .vid{position:relative;aspect-ratio:9/16;background:#000}
+/* carousel */
+.rail-wrap{position:relative}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
+.rail::-webkit-scrollbar{display:none}
+.arrow{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.arrow svg{width:16px;stroke:var(--ink);fill:none;stroke-width:2}
+.rail-wrap .arrow{position:absolute;right:-20px;top:40%;z-index:3}
+.rail-wrap .arrow.l{left:-20px;right:auto}
+.reel{scroll-snap-align:start;cursor:pointer;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.reel:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(60,50,30,.16)}
+.reel .vid{position:relative;aspect-ratio:9/14;background:#ddd}
 .reel video,.reel .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel video{opacity:0;transition:opacity .3s}
 .reel.playing video{opacity:1}
-.play{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(15,13,11,.7);backdrop-filter:blur(6px);display:grid;place-items:center}
-.play svg{width:14px;height:14px;fill:var(--ink);margin-left:2px}
-.reel .meta{padding:14px 16px 16px}
-.reel h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.play{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.play svg{width:11px;fill:var(--ink);margin-left:2px}
+.reel .meta{padding:12px 14px 14px}
+.chip{font-family:"Space Mono";font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
+.reel h3{font-size:16px;font-weight:600;margin-top:2px}
 .reel .meta p{font-size:13px;color:var(--mute)}
-.grid.wide{grid-template-columns:repeat(2,1fr)}
-.grid.wide .vid{aspect-ratio:16/9}
-.sub{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:24px;font-weight:800;margin:56px 0 20px}
-.play-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.demo{display:block;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
-.demo:hover{transform:translateY(-6px);border-color:rgba(224,122,79,.5)}
-.demo .frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.grid-wide{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-wide .vid{aspect-ratio:16/10}
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.demo{display:block;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .3s}
+.demo:hover{transform:translateY(-5px)}
+.demo .frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
 .demo iframe{position:absolute;top:0;left:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none}
-.demo .meta{padding:14px 16px 16px}
-.demo h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.demo .meta{padding:12px 14px 14px}
+.demo h3{font-size:16px;font-weight:600}
 .demo p{font-size:13px;color:var(--mute)}
-.chip{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2);margin-bottom:6px}
+
+/* quote banner */
+.quote{position:relative;min-height:300px;display:flex;align-items:center;padding:40px 70px;margin-top:20px;overflow:hidden}
+.quote-img{position:absolute;inset:0 0 0 30%;background:url(media/nature/valley.jpg) center 60%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
+.quote blockquote{position:relative;font-family:"Pixelify Sans";font-size:clamp(28px,3.6vw,42px);line-height:1.15;max-width:420px}
+.quote blockquote::before{content:"“";display:block;font-size:80px;line-height:.5;color:var(--green);margin-bottom:6px}
+.quote blockquote::after{content:"";display:inline-block;width:40px;height:2px;background:var(--ink);vertical-align:middle;margin-left:12px}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
-.step i{font-style:normal;font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;color:var(--accent)}
-.step h3{font-size:22px;margin:14px 0 10px}
-.step p{color:var(--mute);font-size:15px}
+.step{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.step img{height:130px;width:100%;object-fit:cover}
+.step div{padding:16px 18px 20px}
+.step i{font-style:normal;font-family:"Pixelify Sans";color:var(--green-d);font-size:15px}
+.step h3{font-size:18px;margin:4px 0 6px}
+.step p{font-size:14px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;justify-content:center}
+.tools span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;color:var(--mute)}
 
-/* agents */
+/* team */
 .agents{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.agent{border-radius:var(--r);padding:22px 18px;border:1px solid var(--line);background:var(--bg2)}
-.agent .dot{width:12px;height:12px;border-radius:50%;margin-bottom:16px}
-.agent h3{font-size:18px;margin-bottom:6px}
-.agent p{font-size:14px;color:var(--mute)}
-
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.tools span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--mute)}
+.agent{border-radius:18px;padding:20px 18px;background:var(--cream);border:1px solid #EAD7BE}
+.agent .dot{width:14px;height:14px;border-radius:3px;margin-bottom:14px}
+.agent h3{font-size:16px;margin-bottom:4px}
+.agent p{font-size:13px;color:var(--mute)}
+.team-note{text-align:center;color:var(--mute);max-width:560px;margin:-12px auto 26px;font-size:15px}
 
 /* contact */
-.contact{background:var(--accent);color:#1a0f08;border-radius:32px;padding:72px 56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.contact h2{font-size:clamp(36px,5vw,60px);font-weight:800;max-width:600px}
-.contact p{margin-top:14px;font-size:17px;opacity:.8}
-.contact .btn-main{background:#1a0f08;color:var(--ink)}
-.contact .btn-ghost{border-color:rgba(26,15,8,.3)}
-.contact .btn-ghost:hover{background:rgba(26,15,8,.08)}
+.contact{position:relative;margin:30px 40px 40px;border-radius:28px;overflow:hidden;padding:64px 56px;color:#fff;
+  background:url(media/nature/steppe.jpg) center 60%/cover}
+.contact::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,34,20,.82),rgba(28,34,20,.3))}
+.contact>*{position:relative}
+.contact .mono{color:var(--cream)}
+.contact h2{font-family:"Pixelify Sans";font-size:clamp(34px,4.6vw,54px);line-height:1.05;margin:12px 0 10px;max-width:560px}
+.contact p{opacity:.9;max-width:480px;margin-bottom:28px}
+.contact .btn-line{border-color:#fff;color:#fff}
+.contact .btn-line:hover{background:rgba(255,255,255,.12)}
 
-footer{padding:40px 0 56px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* bottom strip, like the reference's style kit */
+.kit{background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr 1.2fr}
+.kit>div{padding:30px 40px}
+.kit>div+div{border-left:1px solid var(--line)}
+.kit .mono{margin-bottom:16px;display:block}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw span{display:block;width:46px;height:46px;border-radius:10px;border:1px solid rgba(0,0,0,.06)}
+.sw small{display:block;font-family:"Space Mono";font-size:9px;color:var(--mute);margin-top:6px}
+.links{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.links a:hover{color:var(--green-d)}
+footer{text-align:center;color:#1f3242;font-size:13px;padding:22px 0 28px;text-shadow:0 1px 6px rgba(255,255,255,.6)}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,28,20,.9);display:none;align-items:center;justify-content:center;padding:24px}
 .lb.open{display:flex}
 .lb video{max-height:88vh;max-width:100%;border-radius:16px;background:#000}
-.lb button{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:22px;cursor:pointer}
+.lb button{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 
-@media (max-width:960px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .play-grid{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .agents{grid-template-columns:repeat(2,1fr)}
-  .hero .wrap{grid-template-columns:1fr}
-  .avatar{order:-1;justify-self:start}
-  .avatar img{width:160px;border-radius:24px}
-  .avatar span{display:none}
+@media (max-width:980px){
+  body{padding:14px 10px 0}
   nav ul{display:none}
+  nav{padding:18px 22px}
+  .hero{padding:96px 22px 110px;min-height:auto;flex-direction:column;align-items:flex-start}
+  .hero-img{position:relative;inset:auto;order:2;width:calc(100% + 44px);margin:30px -22px 0;height:320px;-webkit-mask:linear-gradient(180deg,transparent,#000 25%);mask:linear-gradient(180deg,transparent,#000 25%)}
+  .about{grid-template-columns:1fr;padding:20px 22px 50px;gap:28px}
+  .vline,.leaf{display:none}
+  section{padding:36px 22px}
+  .rail{grid-auto-columns:calc((100% - 18px)/2)}
+  .rail-wrap .arrow{display:none}
+  .grid-wide,.demos{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .agents{grid-template-columns:1fr 1fr}
+  .quote{padding:40px 22px;min-height:260px}
+  .quote-img{inset:0;opacity:.35;-webkit-mask:none;mask:none}
+  .contact{margin:20px 14px 30px;padding:44px 24px}
+  .kit{grid-template-columns:1fr}
+  .kit>div+div{border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:560px){
-  .wrap{padding:0 16px}
-  .hero{padding:48px 0 40px}
-  section{padding:56px 0}
-  .grid{gap:12px}
-  .reel .meta{padding:10px 12px 12px}
-  .reel h3{font-size:15px}
-  .reel .meta p{display:none}
-  .steps,.agents,.grid.wide,.play-grid{grid-template-columns:1fr}
-  .grid.wide .reel .meta p{display:block}
-  .contact{padding:44px 24px;border-radius:24px}
-  .stats{gap:24px}
+  .grid-wide,.demos,.steps{grid-template-columns:1fr}
+  .rail{grid-auto-columns:72%}
+  .about h2{font-size:36px}
+  .photos{height:250px}
+  .photos .a{height:200px}
+  .photos .b{height:130px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
+<div class="sheet">
+
 <nav>
-  <div class="wrap">
-    <a class="brand" href="#"><img src="media/jako.jpg" alt="">Jako Frames</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#team">AI team</a></li>
-      <li><a href="saas-master/">SaaS Master</a></li>
-    </ul>
-    <a class="btn btn-main" href="#contact">Collab</a>
-  </div>
+  <a class="brand" href="#"><img src="media/jako.jpg" alt="">Jako Frames</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#team">AI team</a></li>
+    <li><a href="saas-master/">SaaS Master</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn btn-green" href="#contact">Let's Collab ↗</a>
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="tag">Claude AI × motion design · Astana</span>
-      <h1>Motion design,<br>written in <em>code</em>.</h1>
-      <p>Reels, 3D commercials, cartoon shorts and map explainers made with Claude AI — no timeline, just code, Blender and a team of 60+ AI agents.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="#work">Watch the work</a>
-        <a class="btn btn-ghost" href="#contact">Work with me →</a>
-      </div>
-      <div class="stats">
-        <div><b>7.6K</b><small>followers</small></div>
-        <div><b>100+</b><small>videos made in code</small></div>
-        <div><b>27K</b><small>views on one reel</small></div>
-        <div><b>60+</b><small>AI agents on the team</small></div>
-      </div>
-    </div>
-    <div class="avatar">
-      <img src="media/jako.jpg" alt="Jako, the 3D cartoon character">
-      <span>Hi, I'm Jako 👋</span>
+  <div class="hero-img" role="img" aria-label="A white door standing open in a wildflower field at sunset"></div>
+  <div class="hero-text">
+    <div class="mono">Claude AI × motion design</div>
+    <h1>Imagine<br>Animate<br><span>Create</span><svg viewBox="0 0 30 40"><path d="M6 36 L24 6" stroke="#6BAF5D" stroke-width="3" fill="none"/><path d="M24 6 C 30 12, 28 22, 18 22 C 16 14, 18 9, 24 6Z" fill="#6BAF5D"/><path d="M14 22 C 6 20, 2 26, 4 32 C 10 32, 14 28, 14 22Z" fill="#8CC57E"/></svg></h1>
+    <p>Reels, 3D commercials, cartoon shorts and map explainers — written in code with Claude AI, Blender and a team of 60+ AI agents.</p>
+    <div class="cta">
+      <a class="btn btn-green" href="#work">Explore the work →</a>
+      <button class="btn-play" id="watchReel"><i><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i>Watch reel</button>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 50 C 250 10, 450 90, 700 45 S 1050 20, 1200 40 L1200 80 L0 80Z" fill="#F9FAFB"/></svg>
 </header>
 
-<section class="promo">
-  <div class="wrap">
-    <a class="promo-card" href="saas-master/">
-      <span>
-        <b>SaaS Master</b>
-        Type two words, get a finished SaaS film. A skill for Claude Code.
-      </span>
-      <span class="btn btn-main">See the skill</span>
-    </a>
+<div class="about" id="about">
+  <div class="photos reveal">
+    <img class="a" src="media/nature/forest.jpg" alt="Misty pine forest at sunrise" loading="lazy">
+    <img class="b" src="media/nature/lake.jpg" alt="Snowy mountains over a turquoise lake" loading="lazy">
   </div>
-</section>
+  <div class="vline"></div>
+  <div class="reveal">
+    <div class="mono">About me</div>
+    <h2>A creative<br>builder</h2>
+    <p>I'm Jako from Astana. I turn ideas into videos with code instead of a timeline — one frame at a time.</p>
+    <div class="stats">
+      <div><b>7.6K</b><small>followers</small></div>
+      <div><b>100+</b><small>videos in code</small></div>
+      <div><b>27K</b><small>views on one reel</small></div>
+      <div><b>60+</b><small>AI agents</small></div>
+    </div>
+    <a class="more" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">Follow @jako.frames <span>→</span></a>
+  </div>
+  <svg class="leaf" viewBox="0 0 60 60"><path d="M50 8 C 20 10, 8 30, 12 52 C 34 50, 52 34, 50 8Z" fill="#6BAF5D"/><path d="M12 52 L 44 16" stroke="#F9FAFB" stroke-width="2"/></svg>
+</div>
 
 <section id="work">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>Selected work</h2>
-      <p>Hover to preview, click to watch with sound. Every frame here was rendered from code.</p>
-    </div>
-    <h3 class="sub reveal">Latest reels &amp; shorts</h3>
-    <div class="grid" id="gridNew"></div>
-    <h3 class="sub reveal">Earlier reels</h3>
-    <div class="grid" id="grid"></div>
-    <h3 class="sub reveal">Commercials &amp; UI motion</h3>
-    <div class="grid wide" id="gridWide"></div>
-    <h3 class="sub reveal">Interactive — live in the browser</h3>
-    <div class="play-grid">
-      <a class="demo reveal" href="play/jako-hq.html" target="_blank" rel="noopener"><div class="frame"><iframe src="play/jako-hq.html" loading="lazy" tabindex="-1" title="Jako HQ"></iframe></div><div class="meta"><span class="chip">Three.js · 3D</span><h3>Jako HQ</h3><p>The AI team's 3D office — drag to look around.</p></div></a>
-      <a class="demo reveal" href="play/kinetic-type.html" target="_blank" rel="noopener"><div class="frame"><iframe src="play/kinetic-type.html" loading="lazy" tabindex="-1" title="Kinetic type"></iframe></div><div class="meta"><span class="chip">HTML · CSS</span><h3>Kinetic type</h3><p>Typography that moves to the beat.</p></div></a>
-      <a class="demo reveal" href="play/logo-reveal.html" target="_blank" rel="noopener"><div class="frame"><iframe src="play/logo-reveal.html" loading="lazy" tabindex="-1" title="Logo reveal"></iframe></div><div class="meta"><span class="chip">HTML · CSS</span><h3>Logo reveal</h3><p>A logo animation built in pure code.</p></div></a>
-    </div>
+  <div class="heading reveal">Featured projects</div>
+  <div class="rail-wrap">
+    <button class="arrow l" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+    <div class="rail" id="rail"></div>
+    <button class="arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+
+  <h3 class="sub reveal">Commercials &amp; explainers</h3>
+  <div class="grid-wide" id="gridWide"></div>
+
+  <h3 class="sub reveal">Earlier reels</h3>
+  <div class="rail-wrap">
+    <button class="arrow l" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+    <div class="rail" id="railOld"></div>
+    <button class="arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+
+  <h3 class="sub reveal">Interactive — live in the browser</h3>
+  <div class="demos">
+    <a class="demo reveal" href="play/jako-hq.html" target="_blank" rel="noopener"><div class="frame"><iframe src="play/jako-hq.html" loading="lazy" tabindex="-1" title="Jako HQ"></iframe></div><div class="meta"><span class="chip">Three.js · 3D</span><h3>Jako HQ</h3><p>The AI team's 3D office — drag to look around.</p></div></a>
+    <a class="demo reveal" href="play/kinetic-type.html" target="_blank" rel="noopener"><div class="frame"><iframe src="play/kinetic-type.html" loading="lazy" tabindex="-1" title="Kinetic type"></iframe></div><div class="meta"><span class="chip">HTML · CSS</span><h3>Kinetic type</h3><p>Typography that moves to the beat.</p></div></a>
+    <a class="demo reveal" href="play/logo-reveal.html" target="_blank" rel="noopener"><div class="frame"><iframe src="play/logo-reveal.html" loading="lazy" tabindex="-1" title="Logo reveal"></iframe></div><div class="meta"><span class="chip">HTML · CSS</span><h3>Logo reveal</h3><p>A logo animation built in pure code.</p></div></a>
   </div>
 </section>
 
+<div class="quote">
+  <div class="quote-img"></div>
+  <blockquote class="reveal">Small ideas,<br>rendered into<br>big worlds.</blockquote>
+</div>
+
 <section id="process">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>How a reel gets made</h2>
-      <p>Same pipeline for my own content and client work.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><i>01</i><h3>Idea &amp; script</h3><p>Trend research and a hook that lands in the first second.</p></div>
-      <div class="step reveal"><i>02</i><h3>Voice &amp; timing</h3><p>Voiceover, Whisper transcripts and word-level subtitles.</p></div>
-      <div class="step reveal"><i>03</i><h3>Build in code</h3><p>Remotion for motion graphics, Blender + Python for 3D scenes.</p></div>
-      <div class="step reveal"><i>04</i><h3>Render &amp; ship</h3><p>Sound design, final render, caption and posting plan.</p></div>
-    </div>
-    <div class="tools reveal">
-      <span>Claude</span><span>Remotion</span><span>React</span><span>Blender</span><span>Python</span><span>Whisper</span><span>FFmpeg</span>
-    </div>
+  <div class="heading reveal">How a reel gets made</div>
+  <div class="steps">
+    <div class="step reveal"><img src="media/nature/cherry.jpg" alt="" loading="lazy"><div><i>01</i><h3>Idea &amp; script</h3><p>Trend research and a hook that lands in the first second.</p></div></div>
+    <div class="step reveal"><img src="media/nature/lake.jpg" alt="" loading="lazy"><div><i>02</i><h3>Voice &amp; timing</h3><p>Voiceover, Whisper transcripts and word-level subtitles.</p></div></div>
+    <div class="step reveal"><img src="media/nature/forest.jpg" alt="" loading="lazy"><div><i>03</i><h3>Build in code</h3><p>Remotion for motion graphics, Blender + Python for 3D.</p></div></div>
+    <div class="step reveal"><img src="media/nature/steppe.jpg" alt="" loading="lazy"><div><i>04</i><h3>Render &amp; ship</h3><p>Sound design, final render, caption and posting plan.</p></div></div>
+  </div>
+  <div class="tools reveal">
+    <span>Claude</span><span>Remotion</span><span>React</span><span>Blender</span><span>Python</span><span>Whisper</span><span>FFmpeg</span><span>ElevenLabs</span><span>Seedream</span>
   </div>
 </section>
 
 <section id="team">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2>My AI team</h2>
-      <p>60+ Claude agents: a core crew, a 20-agent video studio, a 10-advisor idea council and a 20-viewer test audience. The core crew:</p>
-    </div>
-    <div class="agents">
-      <div class="agent reveal"><div class="dot" style="background:#f0954f"></div><h3>Caption writer</h3><p>Hooks, captions, on-screen text.</p></div>
-      <div class="agent reveal"><div class="dot" style="background:#6fcf7f"></div><h3>Trend scout</h3><p>Formats, audio and ideas that work now.</p></div>
-      <div class="agent reveal"><div class="dot" style="background:#6aa8f0"></div><h3>Analyst</h3><p>Views, saves, what to repeat.</p></div>
-      <div class="agent reveal"><div class="dot" style="background:#b98cf0"></div><h3>Video director</h3><p>Storyboards, animation, renders.</p></div>
-      <div class="agent reveal"><div class="dot" style="background:#f0d06a"></div><h3>Planner</h3><p>The 30-day content plan.</p></div>
-    </div>
+  <div class="heading reveal">My AI team</div>
+  <p class="team-note reveal">60+ Claude agents: a core crew, a 20-agent video studio, a 10-advisor idea council and a 20-viewer test audience. The core crew:</p>
+  <div class="agents">
+    <div class="agent reveal"><div class="dot" style="background:#B57A4E"></div><h3>Caption writer</h3><p>Hooks, captions, on-screen text.</p></div>
+    <div class="agent reveal"><div class="dot" style="background:#6BAF5D"></div><h3>Trend scout</h3><p>Formats, audio and ideas that work now.</p></div>
+    <div class="agent reveal"><div class="dot" style="background:#5DA9E9"></div><h3>Analyst</h3><p>Views, saves, what to repeat.</p></div>
+    <div class="agent reveal"><div class="dot" style="background:#9C7BD6"></div><h3>Video director</h3><p>Storyboards, animation, renders.</p></div>
+    <div class="agent reveal"><div class="dot" style="background:#E0B44C"></div><h3>Planner</h3><p>The 30-day content plan.</p></div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <div>
-        <h2>Need a reel that stops the scroll?</h2>
-        <p>Brand collabs, product videos, launches — let's make it move.<br>📩 orazbekzarkynbek@gmail.com · ✈️ @zhakogigachad</p>
-      </div>
-      <div class="cta">
-        <a class="btn btn-main" href="mailto:orazbekzarkynbek@gmail.com?subject=Collab%20with%20Jako%20Frames">Email for collab</a>
-        <a class="btn btn-ghost" href="https://t.me/zhakogigachad" target="_blank" rel="noopener">Telegram</a>
-        <a class="btn btn-ghost" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">Instagram</a>
-      </div>
+<div class="contact reveal" id="contact">
+  <div class="mono">Let's build together</div>
+  <h2>Need a reel that stops the scroll?</h2>
+  <p>Brand collabs, product videos, launches — let's make it move.<br>📩 orazbekzarkynbek@gmail.com · ✈️ @zhakogigachad</p>
+  <div class="cta">
+    <a class="btn btn-green" href="mailto:orazbekzarkynbek@gmail.com?subject=Collab%20with%20Jako%20Frames">Email for collab →</a>
+    <a class="btn btn-line" href="https://t.me/zhakogigachad" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn btn-line" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div>
+
+<div class="kit">
+  <div>
+    <span class="mono">Colour palette</span>
+    <div class="sw">
+      <div><span style="background:#6BAF5D"></span><small>#6BAF5D</small></div>
+      <div><span style="background:#B57A4E"></span><small>#B57A4E</small></div>
+      <div><span style="background:#F5E6D3"></span><small>#F5E6D3</small></div>
+      <div><span style="background:#A7D8FF"></span><small>#A7D8FF</small></div>
+      <div><span style="background:#F9FAFB"></span><small>#F9FAFB</small></div>
     </div>
   </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Jako Frames · Astana, Kazakhstan</span>
-    <span>Made with Claude 🧡</span>
+  <div>
+    <span class="mono">Find me</span>
+    <div class="links">
+      <a href="https://instagram.com/jako.frames" target="_blank" rel="noopener">Instagram — @jako.frames</a>
+      <a href="https://instagram.com/just.zhako" target="_blank" rel="noopener">Kazakh channel — @just.zhako</a>
+      <a href="https://github.com/jakoframes" target="_blank" rel="noopener">GitHub — jakoframes</a>
+    </div>
   </div>
-</footer>
+  <div>
+    <span class="mono">Say hi</span>
+    <div class="links">
+      <a href="mailto:orazbekzarkynbek@gmail.com">orazbekzarkynbek@gmail.com</a>
+      <a href="https://t.me/zhakogigachad" target="_blank" rel="noopener">t.me/zhakogigachad</a>
+      <span style="color:var(--mute)">Astana, Kazakhstan 🇰🇿</span>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>© 2026 Jako Frames · Made with Claude 🌿</footer>
 
 <div class="lb" id="lb">
   <button aria-label="Close" id="lbClose">×</button>
@@ -294,54 +361,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 const reels = [
-  {id:'steal-skill', title:'Claude can steal any video', tag:'Hit · 27K views', text:'Jako shows the skill that rebuilds any video from a reference.', fresh:true},
-  {id:'dont-open-door', title:"Don't open the door", tag:'POV story', text:'Game-style horror POV — what would you do?', fresh:true},
-  {id:'dancing-plague', title:'The Dancing Plague', tag:'Cartoon short', text:'Strasbourg, 1518: a town that could not stop dancing.', fresh:true},
-  {id:'great-stink', title:'The Great Stink', tag:'Cartoon short', text:'London, 1858: the summer the Thames made history.', fresh:true},
-  {id:'wojtek-bear', title:'Wojtek the soldier bear', tag:'Cartoon short', text:'The bear who served in the army.', fresh:true},
-  {id:'eiffel-grows', title:'The Eiffel Tower grows', tag:'3D cartoon', text:'Why the tower is taller in summer.', fresh:true},
-  {id:'aral-sea', title:'The Aral Sea', tag:'Map explainer', text:'How a sea disappeared — told in Kazakh.', fresh:true},
-  {id:'hiroshima', title:'Hiroshima & Nagasaki', tag:'Map explainer', text:'1945, told on an animated map.', fresh:true},
-  {id:'france-time-zones', title:"France's 12 time zones", tag:'Map explainer', text:'Why France has more time zones than any country.', wide:true},
-  {id:'elevenlabs-ad', title:'ElevenLabs tutorial ad', tag:'SaaS ad', text:'A 30-second product walkthrough.', wide:true},
-  {id:'furia-detailing', title:'FURIA Detailing', tag:'Client promo', text:'2D promo for a car detailing studio.', wide:true},
-  {id:'cake', title:'1K cake', tag:'3D · Blender', text:'1K followers party with 3D Jako and Claude.'},
-  {id:'dolomites', title:'Agents in the Dolomites', tag:'3D · Blender', text:'My AI agent team in a mountain office.'},
-  {id:'cooking', title:'Claude is cooking', tag:'Remotion', text:'A SaaS promo cooked up in a white 3D studio.'},
-  {id:'elite-finance', title:'Elite Finance', tag:'Client · Remotion', text:'Talking-head reel with kinetic captions.'},
-  {id:'find-skills', title:'Find skills', tag:'Remotion', text:'How to find Claude skills, explained by Jako.'},
-  {id:'what-the-heck', title:'What the heck', tag:'Remotion', text:'Reaction cut with word-by-word subtitles.'},
-  {id:'grand-point', title:'Grand Point', tag:'Client · Remotion', text:'Fast-cut promo with motion titles.'},
-  {id:'duolingo-bts', title:'Duolingo Ep1 — BTS', tag:'Behind the scenes', text:'How the Duolingo episode was built with Claude.'},
-  {id:'fitcore', title:'FITCORE', tag:'After Effects', text:'Fitness app reel with 3D camera moves and glow.'},
-  {id:'duolingo', title:'Duolingo Ep1', tag:'Animation', text:'A Duolingo-style story episode.', wide:true},
-  {id:'pinterest', title:'Pinterest motion', tag:'UI motion', text:'A soft, floating Pinterest board in motion.', wide:true},
-  {id:'chatgpt', title:'ChatGPT commercial', tag:'Spec ad', text:'Minimal spec ad — the AI thinking out loud.', wide:true},
-  {id:'pixel-room', title:'Pixel room', tag:'3D · Voxel', text:'A cozy voxel room loop.', wide:true},
-  {id:'toggle', title:'Dark mode toggle', tag:'Micro-interaction', text:'A tiny settings switch, done right.', wide:true},
+  {id:'steal-skill', title:'Claude can steal any video', tag:'Hit · 27K views', text:'Jako shows the skill that rebuilds any video.', g:'new'},
+  {id:'dont-open-door', title:"Don't open the door", tag:'POV story', text:'Game-style horror POV.', g:'new'},
+  {id:'dancing-plague', title:'The Dancing Plague', tag:'Cartoon short', text:'Strasbourg, 1518.', g:'new'},
+  {id:'great-stink', title:'The Great Stink', tag:'Cartoon short', text:'London, 1858.', g:'new'},
+  {id:'wojtek-bear', title:'Wojtek the soldier bear', tag:'Cartoon short', text:'The bear who served in the army.', g:'new'},
+  {id:'eiffel-grows', title:'The Eiffel Tower grows', tag:'3D cartoon', text:'Why it is taller in summer.', g:'new'},
+  {id:'aral-sea', title:'The Aral Sea', tag:'Map explainer', text:'How a sea disappeared — in Kazakh.', g:'new'},
+  {id:'hiroshima', title:'Hiroshima & Nagasaki', tag:'Map explainer', text:'1945 on an animated map.', g:'new'},
+  {id:'france-time-zones', title:"France's 12 time zones", tag:'Map explainer', text:'More time zones than any country.', g:'wide'},
+  {id:'elevenlabs-ad', title:'ElevenLabs tutorial ad', tag:'SaaS ad', text:'A 30-second product walkthrough.', g:'wide'},
+  {id:'furia-detailing', title:'FURIA Detailing', tag:'Client promo', text:'2D promo for a detailing studio.', g:'wide'},
+  {id:'duolingo', title:'Duolingo Ep1', tag:'Animation', text:'A Duolingo-style story episode.', g:'wide'},
+  {id:'chatgpt', title:'ChatGPT commercial', tag:'Spec ad', text:'Minimal spec ad.', g:'wide'},
+  {id:'pinterest', title:'Pinterest motion', tag:'UI motion', text:'A floating Pinterest board.', g:'wide'},
+  {id:'cake', title:'1K cake', tag:'3D · Blender', text:'1K followers party.', g:'old'},
+  {id:'dolomites', title:'Agents in the Dolomites', tag:'3D · Blender', text:'AI team in a mountain office.', g:'old'},
+  {id:'cooking', title:'Claude is cooking', tag:'Remotion', text:'SaaS promo in a white studio.', g:'old'},
+  {id:'elite-finance', title:'Elite Finance', tag:'Client', text:'Talking-head reel.', g:'old'},
+  {id:'find-skills', title:'Find skills', tag:'Remotion', text:'Claude skills, explained.', g:'old'},
+  {id:'what-the-heck', title:'What the heck', tag:'Remotion', text:'Word-by-word subtitles.', g:'old'},
+  {id:'grand-point', title:'Grand Point', tag:'Client', text:'Fast-cut promo.', g:'old'},
+  {id:'duolingo-bts', title:'Duolingo — BTS', tag:'Behind the scenes', text:'How it was built.', g:'old'},
+  {id:'fitcore', title:'FITCORE', tag:'After Effects', text:'Fitness app reel.', g:'old'},
+  {id:'pixel-room', title:'Pixel room', tag:'3D · Voxel', text:'A cozy voxel loop.', g:'old'},
+  {id:'toggle', title:'Dark mode toggle', tag:'Micro-interaction', text:'A tiny switch, done right.', g:'old'},
 ];
-const gridNew = document.getElementById('gridNew'), grid = document.getElementById('grid'), gridWide = document.getElementById('gridWide');
+const box = {new:document.getElementById('rail'), wide:document.getElementById('gridWide'), old:document.getElementById('railOld')};
 const playIcon = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
+const canHover = matchMedia('(hover:hover)').matches;
 reels.forEach(r => {
   const el = document.createElement('article');
-  el.className = 'reel reveal';
+  el.className = 'reel';
   el.innerHTML = `<div class="vid"><img src="media/${r.id}.jpg" alt="${r.title}" loading="lazy">
     <video muted loop playsinline preload="none" src="media/${r.id}.mp4"></video>
     <span class="play">${playIcon}</span></div>
     <div class="meta"><span class="chip">${r.tag}</span><h3>${r.title}</h3><p>${r.text}</p></div>`;
   const v = el.querySelector('video');
-  const canHover = matchMedia('(hover:hover)').matches;
   if (canHover) {
     el.addEventListener('mouseenter', () => { v.play().then(() => el.classList.add('playing')).catch(() => {}); });
     el.addEventListener('mouseleave', () => { v.pause(); el.classList.remove('playing'); });
   }
   el.addEventListener('click', () => openLb(r.id));
-  (r.wide ? gridWide : r.fresh ? gridNew : grid).appendChild(el);
+  box[r.g].appendChild(el);
 });
+document.querySelectorAll('.rail-wrap .arrow').forEach(b => b.addEventListener('click', () => {
+  const rail = b.parentElement.querySelector('.rail');
+  rail.scrollBy({left: rail.clientWidth * .75 * b.dataset.dir, behavior:'smooth'});
+}));
 
 const lb = document.getElementById('lb'), lbv = document.getElementById('lbVideo');
 function openLb(id){ lbv.src = `media/${id}.mp4`; lb.classList.add('open'); lbv.play().catch(() => {}); }
 function closeLb(){ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.classList.remove('open'); }
+document.getElementById('watchReel').onclick = () => openLb('steal-skill');
 document.getElementById('lbClose').onclick = closeLb;
 lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
