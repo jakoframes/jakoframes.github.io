@@ -57,6 +57,11 @@ nav .btn{padding:8px 16px;font-size:14px}
 .stats b{display:block;font-family:"Bricolage Grotesque";font-size:34px;font-weight:800}
 .stats small{color:var(--mute);font-size:14px}
 
+/* skill promo */
+.promo{padding:24px 0 0}
+.promo-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;background:var(--card);border:1px solid var(--accent);border-radius:var(--r);color:var(--mute)}
+.promo-card b{display:block;font-family:"Bricolage Grotesque";font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;margin-bottom:4px}
+
 /* sections */
 section{padding:88px 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
@@ -162,8 +167,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li><a href="#work">Work</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#team">AI team</a></li>
+      <li><a href="saas-master/">SaaS Master</a></li>
     </ul>
-    <a class="btn btn-main" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn btn-main" href="#contact">Collab</a>
   </div>
 </nav>
 
@@ -172,15 +178,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <span class="tag">Claude AI × motion design · Astana</span>
       <h1>Motion design,<br>written in <em>code</em>.</h1>
-      <p>I make reels, 3D characters and animations with Claude AI — no timeline, just code, Blender and a team of AI agents.</p>
+      <p>Reels, 3D commercials, cartoon shorts and map explainers made with Claude AI — no timeline, just code, Blender and a team of 60+ AI agents.</p>
       <div class="cta">
         <a class="btn btn-main" href="#work">Watch the work</a>
-        <a class="btn btn-ghost" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">DM for a project →</a>
+        <a class="btn btn-ghost" href="#contact">Work with me →</a>
       </div>
       <div class="stats">
-        <div><b>14</b><small>videos shipped</small></div>
-        <div><b>1K+</b><small>followers</small></div>
-        <div><b>5</b><small>AI agents on the team</small></div>
+        <div><b>7.6K</b><small>followers</small></div>
+        <div><b>100+</b><small>videos made in code</small></div>
+        <div><b>27K</b><small>views on one reel</small></div>
+        <div><b>60+</b><small>AI agents on the team</small></div>
       </div>
     </div>
     <div class="avatar">
@@ -190,13 +197,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </header>
 
+<section class="promo">
+  <div class="wrap">
+    <a class="promo-card" href="saas-master/">
+      <span>
+        <b>SaaS Master</b>
+        Type two words, get a finished SaaS film. A skill for Claude Code.
+      </span>
+      <span class="btn btn-main">See the skill</span>
+    </a>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
     <div class="head reveal">
       <h2>Selected work</h2>
       <p>Hover to preview, click to watch with sound. Every frame here was rendered from code.</p>
     </div>
-    <h3 class="sub reveal">Reels</h3>
+    <h3 class="sub reveal">Latest reels &amp; shorts</h3>
+    <div class="grid" id="gridNew"></div>
+    <h3 class="sub reveal">Earlier reels</h3>
     <div class="grid" id="grid"></div>
     <h3 class="sub reveal">Commercials &amp; UI motion</h3>
     <div class="grid wide" id="gridWide"></div>
@@ -231,7 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head reveal">
       <h2>My AI team</h2>
-      <p>Five Claude agents, each running one part of the studio.</p>
+      <p>60+ Claude agents: a core crew, a 20-agent video studio, a 10-advisor idea council and a 20-viewer test audience. The core crew:</p>
     </div>
     <div class="agents">
       <div class="agent reveal"><div class="dot" style="background:#f0954f"></div><h3>Caption writer</h3><p>Hooks, captions, on-screen text.</p></div>
@@ -243,16 +264,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section>
+<section id="contact">
   <div class="wrap">
     <div class="contact reveal">
       <div>
         <h2>Need a reel that stops the scroll?</h2>
-        <p>Brands, products, launches — let's make it move.</p>
+        <p>Brand collabs, product videos, launches — let's make it move.<br>📩 orazbekzarkynbek@gmail.com · ✈️ @zhakogigachad</p>
       </div>
       <div class="cta">
-        <a class="btn btn-main" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">DM on Instagram</a>
-        <a class="btn btn-ghost" href="https://github.com/jakoframes" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-main" href="mailto:orazbekzarkynbek@gmail.com?subject=Collab%20with%20Jako%20Frames">Email for collab</a>
+        <a class="btn btn-ghost" href="https://t.me/zhakogigachad" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-ghost" href="https://instagram.com/jako.frames" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
   </div>
@@ -272,6 +294,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script>
 const reels = [
+  {id:'steal-skill', title:'Claude can steal any video', tag:'Hit · 27K views', text:'Jako shows the skill that rebuilds any video from a reference.', fresh:true},
+  {id:'dont-open-door', title:"Don't open the door", tag:'POV story', text:'Game-style horror POV — what would you do?', fresh:true},
+  {id:'dancing-plague', title:'The Dancing Plague', tag:'Cartoon short', text:'Strasbourg, 1518: a town that could not stop dancing.', fresh:true},
+  {id:'great-stink', title:'The Great Stink', tag:'Cartoon short', text:'London, 1858: the summer the Thames made history.', fresh:true},
+  {id:'wojtek-bear', title:'Wojtek the soldier bear', tag:'Cartoon short', text:'The bear who served in the army.', fresh:true},
+  {id:'eiffel-grows', title:'The Eiffel Tower grows', tag:'3D cartoon', text:'Why the tower is taller in summer.', fresh:true},
+  {id:'aral-sea', title:'The Aral Sea', tag:'Map explainer', text:'How a sea disappeared — told in Kazakh.', fresh:true},
+  {id:'hiroshima', title:'Hiroshima & Nagasaki', tag:'Map explainer', text:'1945, told on an animated map.', fresh:true},
+  {id:'france-time-zones', title:"France's 12 time zones", tag:'Map explainer', text:'Why France has more time zones than any country.', wide:true},
+  {id:'elevenlabs-ad', title:'ElevenLabs tutorial ad', tag:'SaaS ad', text:'A 30-second product walkthrough.', wide:true},
+  {id:'furia-detailing', title:'FURIA Detailing', tag:'Client promo', text:'2D promo for a car detailing studio.', wide:true},
   {id:'cake', title:'1K cake', tag:'3D · Blender', text:'1K followers party with 3D Jako and Claude.'},
   {id:'dolomites', title:'Agents in the Dolomites', tag:'3D · Blender', text:'My AI agent team in a mountain office.'},
   {id:'cooking', title:'Claude is cooking', tag:'Remotion', text:'A SaaS promo cooked up in a white 3D studio.'},
@@ -287,7 +320,7 @@ const reels = [
   {id:'pixel-room', title:'Pixel room', tag:'3D · Voxel', text:'A cozy voxel room loop.', wide:true},
   {id:'toggle', title:'Dark mode toggle', tag:'Micro-interaction', text:'A tiny settings switch, done right.', wide:true},
 ];
-const grid = document.getElementById('grid'), gridWide = document.getElementById('gridWide');
+const gridNew = document.getElementById('gridNew'), grid = document.getElementById('grid'), gridWide = document.getElementById('gridWide');
 const playIcon = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
 reels.forEach(r => {
   const el = document.createElement('article');
@@ -303,7 +336,7 @@ reels.forEach(r => {
     el.addEventListener('mouseleave', () => { v.pause(); el.classList.remove('playing'); });
   }
   el.addEventListener('click', () => openLb(r.id));
-  (r.wide ? gridWide : grid).appendChild(el);
+  (r.wide ? gridWide : r.fresh ? gridNew : grid).appendChild(el);
 });
 
 const lb = document.getElementById('lb'), lbv = document.getElementById('lbVideo');

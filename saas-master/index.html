@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Master — a Claude skill for SaaS animations</title>
+<meta name="description" content="Type two words, get a finished 1080p product film. A skill for Claude Code by @jako.frames.">
+<meta property="og:title" content="SaaS Master — a Claude skill for SaaS animations">
+<meta property="og:description" content="Type two words, get a finished 1080p product film.">
+<meta property="og:image" content="https://jakoframes.github.io/saas-master/media/logo-first.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0d0b; --bg2:#181512; --card:#1f1b17; --line:#2e2822;
+  --ink:#f4ede4; --mute:#a89c8f; --accent:#e07a4f; --accent2:#f2b38f;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.04;letter-spacing:-.02em}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(15,13,11,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand img{width:32px;height:32px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--accent);color:#1a0f08}
+.btn-main:hover{background:var(--accent2)}
+.btn-ghost{border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--bg2)}
+nav .btn{padding:8px 16px;font-size:14px}
+.hero{padding:88px 0 40px;text-align:center}
+.tag{display:inline-block;font-size:13px;color:var(--accent2);border:1px solid rgba(224,122,79,.4);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(42px,7vw,84px);font-weight:800;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:19px;color:var(--mute);max-width:600px;margin:22px auto 30px;text-wrap:balance}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.prompt{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:16px;margin-bottom:28px;max-width:100%}
+.prompt i{width:2px;height:20px;background:var(--accent);animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+.film{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.film video{display:block;width:100%;height:auto}
+.main-film{margin-top:32px}
+section{padding:72px 0;scroll-margin-top:64px}
+section h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:12px}
+.lead{color:var(--mute);max-width:560px;margin-bottom:36px}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.films figcaption{font-size:14px;color:var(--mute);padding:12px 14px}
+.films .tall{grid-row:span 2}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step,.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:block;font-family:"Bricolage Grotesque";font-size:34px;font-weight:800;color:var(--accent);margin-bottom:8px}
+.step h3,.feature h3{font-size:21px;margin-bottom:6px}
+.step p,.feature p{color:var(--mute);font-size:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.price{background:var(--card);border:1px solid var(--accent);border-radius:var(--r);padding:28px}
+.price b{display:block;font-family:"Bricolage Grotesque";font-size:60px;line-height:1;font-weight:800}
+.price small{color:var(--mute)}
+.price ul,.need ul{list-style:none;margin:18px 0 22px;display:grid;gap:8px}
+.price li,.need li{padding-left:22px;position:relative;font-size:15px}
+.price li::before,.need li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.need{padding:28px;border:1px solid var(--line);border-radius:var(--r)}
+.need h3{font-size:21px}
+.need p{color:var(--mute);font-size:14px;margin-top:14px}
+.need a{text-decoration:underline}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){
+  .films,.steps,.features,.buy{grid-template-columns:1fr}
+  .films .tall{grid-row:auto;max-width:340px;justify-self:center;width:100%}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){.prompt i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../media/jako.jpg" alt=""><span>Jako Frames</span></a>
+    <a class="btn btn-main" href="#buy">Get SaaS Master</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">A skill for Claude Code</span>
+    <h1>Type two words.<br>Get a finished <em>SaaS film.</em></h1>
+    <p>SaaS Master turns a short prompt into a 1080p product film with Apple-style UI, smooth 3D camera moves and a new structure every time.</p>
+    <div class="prompt">Linear SaaS animation<i></i></div>
+    <div class="cta">
+      <a class="btn btn-main" href="#buy">Get SaaS Master</a>
+      <a class="btn btn-ghost" href="#films">Watch the films</a>
+    </div>
+    <div class="film main-film">
+      <video src="media/logo-first.mp4" poster="media/logo-first.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
+</header>
+
+<section id="films">
+  <div class="wrap">
+    <h2>One look. A new film every time.</h2>
+    <p class="lead">These films use the same demo product, Orbit, and the same copy. Only the plan changes. All are unedited output with no sound.</p>
+    <div class="films">
+      <figure class="film"><video src="media/workspace.mp4" poster="media/workspace.jpg" controls muted loop playsinline preload="none"></video><figcaption>Workspace plan · Okta Neue</figcaption></figure>
+      <figure class="film tall"><video src="media/vertical.mp4" poster="media/vertical.jpg" controls muted loop playsinline preload="none"></video><figcaption>Status pill plan · vertical · Montserrat</figcaption></figure>
+      <figure class="film"><video src="media/everywhere.mp4" poster="media/everywhere.jpg" controls muted loop playsinline preload="none"></video><figcaption>Everywhere plan · SF Pro</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">No timeline and no keyframes. You write the request and Claude does the rest on your computer.</p>
+    <div class="steps">
+      <div class="step"><h3>Name the product</h3><p>Two words are enough. Add a logo, screenshots or nature photos if you have them.</p></div>
+      <div class="step"><h3>Claude builds the film</h3><p>It finds the brand colours, writes the copy and picks a random plan and font.</p></div>
+      <div class="step"><h3>Get the mp4</h3><p>It renders the video, checks it for static frames and tells you where the file is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <p class="lead">Built from a working motion designer's process.</p>
+    <div class="features">
+      <div class="feature"><h3>28 plans + 12,000 mixes</h3><p>Different scenes, order, pacing and transitions, so your videos don't look alike.</p></div>
+      <div class="feature"><h3>20 scenes</h3><p>Chat threads, dynamic island, liquid glass, phones, Mac windows, maps, glowing lines and more.</p></div>
+      <div class="feature"><h3>Five speed graphs</h3><p>Curves taken from real After Effects keyframes, not generic easing.</p></div>
+      <div class="feature"><h3>Real brand colours</h3><p>Claude looks up the product's colours and keeps text readable on any of them.</p></div>
+      <div class="feature"><h3>Any language</h3><p>Copy and interface words follow your language. Tested in English and Kazakh.</p></div>
+      <div class="feature"><h3>Both formats</h3><p>1920×1080 by default, 1080×1920 for Reels when you ask.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>Get SaaS Master</h2>
+    <p class="lead">A one-time purchase with a zip download and an install guide.</p>
+    <div class="buy">
+      <div class="price">
+        <b>$29</b>
+        <small>Early price</small>
+        <ul>
+          <li>Unlimited videos, including client work</li>
+          <li>All 28 plans and 20 scenes</li>
+          <li>Install guide</li>
+        </ul>
+        <a class="btn btn-main" id="buy-link" href="https://www.instagram.com/jako.frames/">Follow for launch</a>
+      </div>
+      <div class="need">
+        <h3>What you need</h3>
+        <ul>
+          <li>Claude Code and your own Claude plan</li>
+          <li>Node 18 or newer</li>
+          <li>Google Chrome</li>
+          <li>ffmpeg</li>
+        </ul>
+        <p>Tested on Windows. Mac and Linux are not tested yet. Videos have no sound. Fonts such as SF Pro are not included, so free fonts are used unless you have them installed. The skill runs on Remotion, and larger companies may need <a href="https://www.remotion.dev/license">their own Remotion license</a>.</p>
+        <p>One license per person. Sharing or reselling the skill is not allowed. The videos you make are yours to use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jako Frames · Astana, Kazakhstan</span>
+    <a href="https://www.instagram.com/jako.frames/">@jako.frames</a>
+  </div>
+</footer>
+</body>
+</html>
